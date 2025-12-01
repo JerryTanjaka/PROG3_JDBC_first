@@ -16,7 +16,6 @@ public class EtudiantDAO {
 
     public void ajouter(Etudiant e) throws SQLException {
         String sql = "INSERT INTO etudiants(nom, age) VALUES (?, ?)";
-
         try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setString(1, e.getNom());
             stmt.setInt(2, e.getAge());
@@ -40,5 +39,18 @@ public class EtudiantDAO {
             }
         }
         return list;
+    }
+
+    public void delete(int id) throws SQLException {
+        String sql = "DELETE FROM etudiants WHERE id = ?";
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            int rowsAffected = stmt.executeUpdate();
+            if (rowsAffected == 0) {
+                System.out.println("Aucun étudiant trouvé avec l'id " + id);
+            } else {
+                System.out.println("Étudiant avec l'id " + id + " supprimé.");
+            }
+        }
     }
 }
